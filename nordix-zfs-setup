@@ -1,4 +1,4 @@
-
+# NOT UP TO DATE, check the nordix installer for up to date zfs setup 
 # Create the ZFS pool
  zpool create -f \
 -o feature@large_dnode=enabled \

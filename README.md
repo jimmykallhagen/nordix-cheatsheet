@@ -13,6 +13,6 @@ These files that are in this repo can be anything from:
 
 I will not keep documentation on what all this is, if you are interested in something in this repo and want to know more, you are welcome to contact me on:
 - [**Github**](https://github.com/jimmykallhagen)
-- Mail - **TheEnchantedPotato@proton.me**
+- Mail - **jimmykallhagen@proton.me**
 
 ---

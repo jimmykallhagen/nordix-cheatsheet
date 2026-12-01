@@ -1,0 +1,114 @@
+#!/bin/bash
+# Licence: gpl v3 or later
+# made by Jimmy Källhagen - Nordix Linux
+# simple grav from log ollama performace
+# it needs sudo, it erase your log for a freash start!
+
+echo "Clear the log and restart Journald"
+rm /var/log/journal/29449ebf91f34439ba2f7eaada2e640b/*
+systemctl restart systemd-journald
+sleep 1
+
+clear
+echo "Ollama performce check.
+promt Eval time and Tok/s"
+sleep 2
+
+while true; do
+
+unset PROMT_TIME TOK_SEC MODEL MODEL_TYPE
+MODEL=$(journalctl | tail -5 | grep model=)
+PROMT_TIME=$(journalctl | grep ollama | grep -E "prompt eval" | tail -5 | awk '{print $28}')
+TOK_SEC=$(journalctl | grep ollama | grep -E "t/s" | tail -5 | awk '{print  $23}')
+MODEL_TYPE=$(journalctl | grep ollama | grep "model type" | tail -5 | awk '{print $10}')
+
+clear
+echo "Ollama performce check.
+promt eval time and Tok/s"
+echo ""
+echo "Promt Eval time"
+for promt in  $PROMT_TIME; do
+echo $promt
+done
+
+echo ""
+echo "Tokens per second:"
+for tok in  $TOK_SEC; do
+echo $tok
+done
+echo ""
+echo "Update Ollama performce check in: 5."
+sleep 1
+ clear
+echo "Ollama performce check.
+promt Eval time and Tok/s"
+echo ""
+echo "Promt Eval time"
+for promt in  $PROMT_TIME; do
+echo $promt
+done
+
+echo ""
+echo "Tokens per second:"
+for tok in  $TOK_SEC; do
+echo $tok
+done
+echo ""
+echo "Update Ollama performce check in: 4."
+sleep 1
+clear
+
+echo "Ollama performce check.
+promt Eval time and Tok/s"
+echo ""
+echo "Promt eval time"
+for promt in  $PROMT_TIME; do
+echo $promt
+done
+
+echo ""
+echo "Tokens per second:"
+for tok in  $TOK_SEC; do
+echo $tok
+done
+
+echo ""
+echo "Update Ollama performce check in: 3."
+sleep 1
+clear
+echo "Ollama performce check.
+promt Eval time and Tok/s"
+
+echo ""
+echo "Promt Eval time"
+for promt in $PROMT_TIME; do
+echo $promt
+done
+
+echo ""
+echo "Tokens per second:"
+for tok in  $TOK_SEC; do
+echo $tok
+done
+echo ""
+echo "Update Ollama performce check in: 2."
+sleep 1
+
+clear
+echo "Ollama performce check.
+promt Eval time and Tok/s"
+echo ""
+echo "Promt Eval time"
+for promt in  $PROMT_TIME; do
+echo $promt
+done
+
+echo ""
+echo "Tokens per second:"
+for tok in  $TOK_SEC; do
+echo $tok
+done
+echo ""
+echo "Update Ollama performce check in: 1."
+sleep 0.2
+done
